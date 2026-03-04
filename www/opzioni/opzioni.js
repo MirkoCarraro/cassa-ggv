@@ -55,8 +55,8 @@ angular.module('GGVApp-opzioni',[])
                 $scope.opzioni = opzioni;
         }])
 
-.controller('GGVApp-OpzioniModalController', 
-            ['$http','$scope','opzioni',function ($http, $scope, opzioni) {
+.controller('GGVApp-OpzioniModalController',
+            ['$scope','opzioni',function ($scope, opzioni) {
 
                 $scope.opzioni = opzioni;
                 $scope.opzioni_modal = angular.copy($scope.opzioni);
@@ -91,23 +91,7 @@ angular.module('GGVApp-opzioni',[])
                     console.log($scope.opzioni);
                 };
 
-                $scope.aggiornaStampanti = function(){
-                    $http.get('./stampanti')
-                    .success(function(data, status, headers, config){
-                        for(s in $scope.opzioni_modal.stampanti){
-                            var stampante = $scope.opzioni_modal.stampanti[s];
-                            if(stampante.tipo == 'rete'){
-                                data.push(stampante);   
-                            }
-                        }
-                        $scope.opzioni_modal.stampanti = data;
-                    })
-                    .error(function(data, status, headers, config){
-                        console.log('err! '+[data, status, headers, config]);
-                    });
-                }
-
-                $scope.nuovaStampante = {'nomeMenu':'', 'nome':'', 'tipo':''}
+                $scope.nuovaStampante = {'nomeMenu':'', 'nome':'', 'tipo':'rete'}
                 $scope.inserisciNuovaStampante = function(){
                     $scope.opzioni_modal.stampanti.push($scope.nuovaStampante);
                     $scope.nuovaStampante = {'nomeMenu':'', 'nome':'', 'tipo':''}
